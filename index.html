@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MEDAL STORE — شحن ألعاب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#050912; --panel:rgba(255,255,255,0.03); --accent:#ffd94d; --accent2:#ff5f6d;
+  }
+  *{box-sizing:border-box;font-family:'Cairo',sans-serif}
+  body {
+    margin:0; background: radial-gradient(circle at 20% 20%, rgba(255,95,109,0.08), transparent 20%), linear-gradient(180deg,#050912,#0b1424);
+    color:#f8f8ff; overflow-x:hidden;
+  }
+  header {
+    display:flex; justify-content:space-between; align-items:center; padding:18px 5%;
+    background:rgba(255,255,255,0.03); backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,0.05);
+  }
+  .brand {display:flex; align-items:center; gap:12px;}
+  .logo {
+    width:70px; height:70px; border-radius:16px;
+    background:conic-gradient(from 90deg,#ffd94d,#ffb86b,#ff5f6d);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:900; color:#041323; font-size:18px;
+    box-shadow:0 0 20px rgba(255,217,77,0.3);
+  }
+  .site-title {
+    font-weight:900; font-size:24px; background:linear-gradient(90deg,#ffd94d,#fff9db,#ff5f6d);
+    -webkit-background-clip:text; color:transparent;
+    animation:shine 3s linear infinite;
+  }
+  @keyframes shine {
+    0% {filter:brightness(1);}
+    50% {filter:brightness(1.3);}
+    100% {filter:brightness(1);}
+  }
+  .wa-pill {
+    background:linear-gradient(90deg,#25D366,#06b66a); padding:10px 18px; border-radius:12px;
+    color:white; font-weight:800; display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+    transition:transform .2s;
+  }
+  .wa-pill:hover {transform:scale(1.05);}
+  main {padding:20px 5%;}
+  h2 {margin-top:40px;}
+  .card {
+    background:rgba(255,255,255,0.03); padding:20px; border-radius:14px; margin-bottom:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.05);
+  }
+  .pkg {display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03);
+    padding:10px; border-radius:10px; margin:8px 0; border:1px dashed rgba(255,255,255,0.05);}
+  .pkg:hover {background:rgba(255,255,255,0.06);}
+  .price {
+    background:linear-gradient(90deg,#ffd94d,#ffb86b); color:#041323; font-weight:800;
+    border-radius:10px; padding:6px 10px; cursor:pointer; text-decoration:none;
+  }
+  .reviews {
+    background:rgba(255,255,255,0.03); padding:20px; border-radius:14px; border:1px solid rgba(255,255,255,0.05);
+  }
+  .stars {display:flex; gap:6px; font-size:26px; cursor:pointer;}
+  .star.active {color:gold;}
+  textarea {
+    width:100%; margin-top:10px; border-radius:10px; padding:10px;
+    background:rgba(255,255,255,0.05); color:white; border:none;
+  }
+  button {
+    margin-top:10px; padding:10px 14px; border:none; border-radius:10px;
+    background:linear-gradient(90deg,#ff5f6d,#ffb86b); color:#041323; font-weight:800; cursor:pointer;
+  }
+  .review-item {
+    background:rgba(255,255,255,0.04); padding:10px; border-radius:10px; margin-top:8px;
+  }
+  footer {
+    text-align:center; color:rgba(255,255,255,0.7); font-size:14px; margin-top:20px; padding:10px 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">MS</div>
+    <div class="site-title">MEDAL STORE</div>
+  </div>
+  <a class="wa-pill" id="waMain" target="_blank">💬 تواصل واتساب</a>
+</header>
+
+<main>
+  <p style="opacity:0.8;">اختر اللعبة واضغط على السعر المناسب ثم تواصل مباشرة عبر واتساب 🚀</p>
+
+  <div id="games"></div>
+
+  <section class="reviews">
+    <h2>⭐ تقييم العملاء</h2>
+    <div class="stars" id="starRow">
+      <span class="star" data-val="1">★</span>
+      <span class="star" data-val="2">★</span>
+      <span class="star" data-val="3">★</span>
+      <span class="star" data-val="4">★</span>
+      <span class="star" data-val="5">★</span>
+    </div>
+    <textarea id="revText" placeholder="اكتب رأيك عن المتجر..."></textarea>
+    <button id="sendRev">إرسال التقييم</button>
+    <div id="revList"></div>
+  </section>
+</main>
+
+<footer>© 2025 MEDAL STORE — جميع الحقوق محفوظة</footer>
+
+<script>
+const PHONE = "201069375392";
+document.getElementById("waMain").href = `https://wa.me/${PHONE}`;
+
+const GAMES = {
+  "PUBG Mobile": [
+    { name:"حزمه الشراء الأولي", price:"60 ج" },
+    { name:"حزمه الشعار الخرافي", price:"250 ج" },
+    { name:"حزمه مواد ترقيه الأسلحة", price:"150 ج" }
+  ],
+  "فيفا موبايل (سلفر)": [
+    { name:"39 سلفر", price:"25 ج" },
+    { name:"99 سلفر", price:"55 ج" },
+    { name:"499 سلفر", price:"260 ج" },
+    { name:"999 سلفر", price:"525 ج" },
+    { name:"1999 سلفر", price:"1035 ج" }
+  ],
+  "فيفا موبايل (نقاط)": [
+    { name:"40 نقطة", price:"25 ج" },
+    { name:"100 نقطة", price:"55 ج" },
+    { name:"520 نقطة", price:"260 ج" },
+    { name:"1070 نقطة", price:"525 ج" },
+    { name:"2200 نقطة", price:"1040 ج" },
+    { name:"5750 نقطة", price:"2550 ج" }
+  ],
+  "عروض شدات ببجي": [
+    { name:"60 شدة", price:"50 ج" },
+    { name:"120 شدة", price:"100 ج" },
+    { name:"180 شدة", price:"145 ج" },
+    { name:"300+25 شدة", price:"240 ج" },
+    { name:"600+60 شدة", price:"470 ج" },
+    { name:"300+1500 شدة", price:"1170 ج" },
+    { name:"3000+850 شدة", price:"2300 ج" },
+    { name:"6000+2100 شدة", price:"4560 ج" }
+  ],
+  "Call of Duty": [
+    { name:"30 CP", price:"25 ج" },
+    { name:"88 CP", price:"55 ج" },
+    { name:"160 CP", price:"65 ج" },
+    { name:"460 CP", price:"230 ج" },
+    { name:"960 CP", price:"450 ج" },
+    { name:"2600 CP", price:"1100 ج" },
+    { name:"5400 CP", price:"2200 ج" }
+  ],
+  "Free Fire": [
+    { name:"100 جوهرة", price:"55 ج" },
+    { name:"210 جوهرة", price:"130 ج" },
+    { name:"530 جوهرة", price:"300 ج" },
+    { name:"1080 جوهرة", price:"600 ج" },
+    { name:"2200 جوهرة", price:"1090 ج" }
+  ],
+  "تصميم لوجوهات": [
+    { name:"لوجو باسمك", price:"10 ج" },
+    { name:"لوجو مصمم عادي بالاسم", price:"25 ج" },
+    { name:"لوجو معدل بالاسم والخلفية", price:"45 ج" },
+    { name:"لوجو مصمم بالكامل عادي", price:"55 ج" },
+    { name:"لوجو مميز حسب اختياراتك", price:"70 ج" },
+    { name:"لوجو مصمم بالكامل قابل للتعديل", price:"100 ج" },
+    { name:"لوجو براند أو صفحة جيمنج", price:"150 ج" }
+  ]
+};
+
+// إنشاء الأقسام تلقائيًا
+const container = document.getElementById("games");
+for (const [game, items] of Object.entries(GAMES)) {
+  const div = document.createElement("div");
+  div.className = "card";
+  div.innerHTML = `<h3>${game}</h3>` + items.map(
+    i => `<div class="pkg"><div>${i.name}</div><a class="price" target="_blank" href="https://wa.me/${PHONE}?text=${encodeURIComponent(`أريد شراء ${i.name} (${game}) بسعر ${i.price} من MEDAL STORE`)}">${i.price} 💬</a></div>`
+  ).join("");
+  container.appendChild(div);
+}
+
+// التقييم
+let stars = document.querySelectorAll(".star");
+let rating = 0;
+stars.forEach(s => s.addEventListener("click",()=>{
+  rating = s.dataset.val;
+  stars.forEach(st=>st.classList.toggle("active",st.dataset.val<=rating));
+}));
+
+let reviews = JSON.parse(localStorage.getItem("medal_reviews")||"[]");
+function renderReviews(){
+  document.getElementById("revList").innerHTML =
+    reviews.map(r=>`<div class="review-item">⭐ ${r.rate} | ${r.text}</div>`).join("") || "<p>لا توجد تقييمات بعد</p>";
+}
+renderReviews();
+
+document.getElementById("sendRev").onclick=()=>{
+  let text = document.getElementById("revText").value.trim();
+  if(!text) return alert("اكتب رأيك أولاً");
+  reviews.push({rate:rating||5, text});
+  localStorage.setItem("medal_reviews",JSON.stringify(reviews));
+  document.getElementById("revText").value="";
+  renderReviews();
+};
+</script>
+</body>
+</html>
+
+
